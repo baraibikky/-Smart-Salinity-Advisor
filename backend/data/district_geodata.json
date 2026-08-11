@@ -1,0 +1,249 @@
+{
+  "metadata": {
+    "source": "Smart Salinity Advisor — District GeoData v1.0",
+    "note": "All coordinates are approximate bounding polygons for demonstration purposes only. They do not represent real cadastral boundaries.",
+    "crs": "EPSG:4326 (WGS 84)",
+    "districts_covered": ["Bhavnagar", "Jamnagar", "Kutch"]
+  },
+  "district_boundaries": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": { "district": "Bhavnagar", "state": "Gujarat" },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[
+            [71.5, 21.0], [72.7, 21.0], [72.8, 22.0],
+            [72.0, 22.3], [71.5, 22.0], [71.5, 21.0]
+          ]]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": { "district": "Jamnagar", "state": "Gujarat" },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[
+            [69.5, 22.0], [71.5, 22.0], [71.5, 22.9],
+            [70.5, 23.0], [69.5, 22.6], [69.5, 22.0]
+          ]]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": { "district": "Kutch", "state": "Gujarat" },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[
+            [68.0, 22.0], [72.0, 22.0], [72.5, 24.0],
+            [70.0, 24.5], [68.0, 23.5], [68.0, 22.0]
+          ]]
+        }
+      }
+    ]
+  },
+  "fields": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "field_id": "field-bhav-001",
+          "name": "Mahuva Farm A",
+          "district": "Bhavnagar",
+          "block": "Mahuva",
+          "area_ha": 2.5,
+          "soil_type": "Coastal Alluvial",
+          "is_coastal": true,
+          "base_ec_ds_m": 6.4,
+          "scenario": "Moderate salinity, rising trend"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[
+            [72.0908, 20.7891], [72.1008, 20.7891],
+            [72.1008, 20.7991], [72.0908, 20.7991],
+            [72.0908, 20.7891]
+          ]]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "field_id": "field-bhav-002",
+          "name": "Sihor Cotton Field",
+          "district": "Bhavnagar",
+          "block": "Sihor",
+          "area_ha": 3.0,
+          "soil_type": "Black Soil",
+          "is_coastal": false,
+          "base_ec_ds_m": 3.1,
+          "scenario": "Mild salinity, stable"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[
+            [71.9586, 21.7175], [71.9686, 21.7175],
+            [71.9686, 21.7275], [71.9586, 21.7275],
+            [71.9586, 21.7175]
+          ]]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "field_id": "field-bhav-003",
+          "name": "Bhavnagar Coast A",
+          "district": "Bhavnagar",
+          "block": "Ghogha",
+          "area_ha": 1.8,
+          "soil_type": "Coastal Alluvial",
+          "is_coastal": true,
+          "base_ec_ds_m": 12.8,
+          "scenario": "High salinity, seawater intrusion detected"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[
+            [72.1490, 21.4656], [72.1590, 21.4656],
+            [72.1590, 21.4756], [72.1490, 21.4756],
+            [72.1490, 21.4656]
+          ]]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "field_id": "field-jamn-001",
+          "name": "Lalpur Groundnut",
+          "district": "Jamnagar",
+          "block": "Lalpur",
+          "area_ha": 4.0,
+          "soil_type": "Sandy Loam",
+          "is_coastal": false,
+          "base_ec_ds_m": 4.7,
+          "scenario": "Moderate salinity, stable"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[
+            [70.0532, 22.4073], [70.0632, 22.4073],
+            [70.0632, 22.4173], [70.0532, 22.4173],
+            [70.0532, 22.4073]
+          ]]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "field_id": "field-jamn-002",
+          "name": "Dwarka Sesame",
+          "district": "Jamnagar",
+          "block": "Dwarka",
+          "area_ha": 2.0,
+          "soil_type": "Coastal Alluvial",
+          "is_coastal": true,
+          "base_ec_ds_m": 8.9,
+          "scenario": "High salinity, rising trend"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[
+            [68.9627, 22.2345], [68.9727, 22.2345],
+            [68.9727, 22.2445], [68.9627, 22.2445],
+            [68.9627, 22.2345]
+          ]]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "field_id": "field-jamn-003",
+          "name": "Jamnagar City Farm",
+          "district": "Jamnagar",
+          "block": "Jamnagar",
+          "area_ha": 1.5,
+          "soil_type": "Sandy Loam",
+          "is_coastal": false,
+          "base_ec_ds_m": 2.3,
+          "scenario": "Mild salinity, falling trend"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[
+            [70.0527, 22.4657], [70.0627, 22.4657],
+            [70.0627, 22.4757], [70.0527, 22.4757],
+            [70.0527, 22.4657]
+          ]]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "field_id": "field-kutch-001",
+          "name": "Banni Forage A",
+          "district": "Kutch",
+          "block": "Bhuj",
+          "area_ha": 6.0,
+          "soil_type": "Saline-Alkaline (Banni)",
+          "is_coastal": false,
+          "base_ec_ds_m": 14.6,
+          "scenario": "High salinity, stable (Banni grassland)"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[
+            [69.6619, 23.2469], [69.6719, 23.2469],
+            [69.6719, 23.2569], [69.6619, 23.2569],
+            [69.6619, 23.2469]
+          ]]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "field_id": "field-kutch-002",
+          "name": "Mundra Coast Field",
+          "district": "Kutch",
+          "block": "Mundra",
+          "area_ha": 3.5,
+          "soil_type": "Coastal Muddy",
+          "is_coastal": true,
+          "base_ec_ds_m": 18.3,
+          "scenario": "Very High salinity, multiple intrusion events — CRITICAL"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[
+            [69.7209, 22.8355], [69.7309, 22.8355],
+            [69.7309, 22.8455], [69.7209, 22.8455],
+            [69.7209, 22.8355]
+          ]]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "field_id": "field-kutch-003",
+          "name": "Rann Edge Field",
+          "district": "Kutch",
+          "block": "Nakhatrana",
+          "area_ha": 5.0,
+          "soil_type": "Saline-Alkaline (Banni)",
+          "is_coastal": false,
+          "base_ec_ds_m": 9.2,
+          "scenario": "High salinity, rising trend"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[
+            [69.2497, 23.3273], [69.2597, 23.3273],
+            [69.2597, 23.3373], [69.2497, 23.3373],
+            [69.2497, 23.3273]
+          ]]
+        }
+      }
+    ]
+  }
+}

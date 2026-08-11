@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --color-bg: #001141;
+  --color-surface: #0a1f5c;
+  --color-border: #1e3a8a;
+  --color-text: #e2e8f0;
+  --color-muted: #94a3b8;
+  --color-ibm-blue: #0F62FE;
+  --color-ibm-yellow: #F1C21B;
+  --color-ibm-red: #DA1E28;
+  --color-salinity-negligible: #22c55e;
+  --color-salinity-mild: #eab308;
+  --color-salinity-moderate: #f97316;
+  --color-salinity-high: #ef4444;
+  --color-salinity-very-high: #1c1917;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Leaflet z-index fix for sidepanels */
+.leaflet-pane { z-index: 10 !important; }
+.leaflet-top, .leaflet-bottom { z-index: 20 !important; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-surface); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }

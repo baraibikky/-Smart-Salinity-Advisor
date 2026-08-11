@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "source": "Smart Salinity Advisor — Salinity Classification Thresholds v1.0",
+    "reference": "USDA Salinity Laboratory criteria; Gujarat Agriculture Department guidelines",
+    "ec_unit": "dS/m (deciSiemens per metre, 1:5 soil-water extract)",
+    "health_score_formula": "max(0, min(100, round(100 - (ec * 4.5))))"
+  },
+  "classes": [
+    {
+      "class": "Negligible",
+      "ec_min": 0.0,
+      "ec_max": 2.0,
+      "health_score_min": 91,
+      "health_score_max": 100,
+      "map_colour": "#22c55e",
+      "map_colour_name": "Green",
+      "yield_reduction_pct": "0",
+      "description": "No significant salinity. Suitable for all crops.",
+      "alert_level": null,
+      "recommended_action": "No reclamation needed. Maintain good irrigation practices.",
+      "irrigation_method": "Any (drip preferred for water efficiency)",
+      "leaching_fraction_pct": 5
+    },
+    {
+      "class": "Mild",
+      "ec_min": 2.0,
+      "ec_max": 4.0,
+      "health_score_min": 73,
+      "health_score_max": 90,
+      "map_colour": "#eab308",
+      "map_colour_name": "Yellow",
+      "yield_reduction_pct": "0–25",
+      "description": "Mild salinity. Sensitive crops may show slight yield reduction.",
+      "alert_level": "INFO",
+      "recommended_action": "Improve drainage. Consider salt-tolerant varieties. Apply organic mulch.",
+      "irrigation_method": "Drip irrigation (avoid sprinkler — leaf burn risk)",
+      "leaching_fraction_pct": 10
+    },
+    {
+      "class": "Moderate",
+      "ec_min": 4.0,
+      "ec_max": 8.0,
+      "health_score_min": 37,
+      "health_score_max": 72,
+      "map_colour": "#f97316",
+      "map_colour_name": "Orange",
+      "yield_reduction_pct": "25–50",
+      "description": "Moderate salinity. Only salt-tolerant crops are viable. Reclamation required.",
+      "alert_level": "WARNING",
+      "recommended_action": "Apply gypsum 3 t/ha. Start leaching programme. Switch to drip irrigation.",
+      "irrigation_method": "Drip irrigation with leaching fraction 15–20%",
+      "leaching_fraction_pct": 17
+    },
+    {
+      "class": "High",
+      "ec_min": 8.0,
+      "ec_max": 16.0,
+      "health_score_min": 10,
+      "health_score_max": 36,
+      "map_colour": "#ef4444",
+      "map_colour_name": "Red",
+      "yield_reduction_pct": "50–75",
+      "description": "High salinity. Only highly salt-tolerant forage/halophyte crops viable. Urgent reclamation.",
+      "alert_level": "CRITICAL",
+      "recommended_action": "Apply gypsum 5 t/ha. Install subsurface drainage. Begin multi-year leaching programme.",
+      "irrigation_method": "Subsurface drip only. Avoid surface flooding.",
+      "leaching_fraction_pct": 25
+    },
+    {
+      "class": "Very High",
+      "ec_min": 16.0,
+      "ec_max": 9999.0,
+      "health_score_min": 0,
+      "health_score_max": 9,
+      "map_colour": "#1c1917",
+      "map_colour_name": "Black",
+      "yield_reduction_pct": ">75",
+      "description": "Severe salinity. Standard agriculture not possible. Long-term reclamation or land-use change required.",
+      "alert_level": "CRITICAL",
+      "recommended_action": "Full reclamation programme: gypsum 5 t/ha + deep drainage + multi-year leaching. Consider halophytes or mangrove agroforestry.",
+      "irrigation_method": "Phased leaching only. No production crops until EC < 8 dS/m.",
+      "leaching_fraction_pct": 35
+    }
+  ],
+  "trend_detection": {
+    "window_recent_days": 7,
+    "window_baseline_days": 23,
+    "rising_threshold_pct": 10,
+    "falling_threshold_pct": -10,
+    "description": "Compare avg EC of last 7 days vs previous 23 days. >+10% = rising; <-10% = falling; else stable."
+  },
+  "intrusion_detection": {
+    "coastal_distance_km_threshold": 5.0,
+    "gw_ec_minimum_ds_m": 8.0,
+    "gw_spike_threshold_pct": 25.0,
+    "description": "Intrusion flagged if field is coastal (dist < 5 km), GW EC > 8.0 dS/m, and GW EC is >25% above 30-day average."
+  },
+  "alert_thresholds": {
+    "info": {
+      "condition": "EC crosses into next higher salinity class",
+      "dedup_hours": 24
+    },
+    "warning": {
+      "condition": "EC rises >20% in 7 days OR salinity_class == Moderate OR (salinity_class == Mild AND intrusion_flag)",
+      "dedup_hours": 24
+    },
+    "critical": {
+      "condition": "EC > 8.0 dS/m OR (intrusion_flag AND trend == rising) OR salinity_class == Very High",
+      "dedup_hours": 24,
+      "escalation_hours": 48
+    }
+  }
+}
