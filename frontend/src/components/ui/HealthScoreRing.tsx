@@ -10,7 +10,6 @@ interface Props {
 export default function HealthScoreRing({ score, size = 120 }: Props) {
   const r = 40
   const cx = 50
-  const cy = 50
   const circumference = Math.PI * r        // semicircle
   const progress = Math.max(0, Math.min(100, score))
   const strokeDash = (progress / 100) * circumference

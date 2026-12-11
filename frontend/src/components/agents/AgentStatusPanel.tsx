@@ -18,7 +18,7 @@ const STATUS_ICON: Record<string, string> = {
   fallback:'🟡',
 }
 
-export default function AgentStatusPanel({ statuses, fieldId }: Props) {
+export default function AgentStatusPanel({ statuses }: Props) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const [runLog, setRunLog] = useState<string | null>(null)

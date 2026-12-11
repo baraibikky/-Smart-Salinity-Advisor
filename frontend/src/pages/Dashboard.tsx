@@ -13,7 +13,6 @@ import SalinityBadge from '../components/ui/SalinityBadge'
 import AlertBadge from '../components/ui/AlertBadge'
 import LoadingSpinner from '../components/ui/LoadingSpinner'
 import ErrorCard from '../components/ui/ErrorCard'
-import HealthScoreRing from '../components/ui/HealthScoreRing'
 import { formatEC, trendIcon, healthScoreColour } from '../utils/salinity'
 import type { FieldDashboardEntry } from '../types'
 

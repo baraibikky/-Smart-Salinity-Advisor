@@ -5,11 +5,10 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { fetchCrops, fetchFields, fetchCropRecommendation } from '../api/crops'
 import AIAdvisoryCard from '../components/ui/AIAdvisoryCard'
-import SalinityBadge from '../components/ui/SalinityBadge'
 import LoadingSpinner from '../components/ui/LoadingSpinner'
 import ErrorCard from '../components/ui/ErrorCard'
 import { formatEC } from '../utils/salinity'
-import type { Season, SalinityClass } from '../types'
+import type { Season } from '../types'
 
 const SEASONS: Array<Season | ''> = ['', 'Kharif', 'Rabi', 'Zaid']
 const DISTRICTS = ['', 'Bhavnagar', 'Jamnagar', 'Kutch']
